@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="日本各地で乾燥注意報が何日連続で出ているか、それが歴代何位かをひと目で見せるサイト。街を選ぶと、砂漠のラクダが日数に合わせてどんどんバテていく。全国の顔つきタイル地図、歴代トップ10、最近30日のカレンダーつき。">
+<meta name="description" content="{{DESC}}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="空気乾きすぎ"><meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="{{OGT}}"><meta property="og:description" content="{{DESC}}">
+<meta property="og:image" content="{{IMG}}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{{CANON}}<link rel="icon" href="{{ROOT}}icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{{ROOT}}icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ROOT}}style.css">
+</head><body data-root="{{ROOT}}" data-place="{{PLACE}}">
+
+<section id="hero" class="{{ON}}"><svg id="land" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150Q220 20 470 120T900 110T1290 60T1600 130V520H0z" fill="#ffd694"/><path d="M470 120Q620 180 560 300T820 520H0V240Q300 200 470 120zM1290 60Q1390 170 1330 260T1500 520H1000Q1010 240 1290 60z" fill="#f7bd6c"/><path d="M0 290Q330 170 700 270T1240 250T1600 280V520H0z" fill="#ffdfa6"/><path d="M700 270Q790 330 740 400T900 520H0V390Q420 370 700 270z" fill="#fbca80"/><g fill="none" stroke="#e9a550" stroke-width="5" stroke-linecap="round"><path d="M60 440q60-22 120 0t120 0M400 480q50-18 100 0t100 0M960 330q50-18 100 0t100 0M1290 400q60-22 120 0t120 0M900 450q50-18 100 0t100 0M210 350q40-14 80 0t80 0"/></g></svg><div class="in">
+ <div class="bar"><a class="logo" href="{{HOME}}">空気乾きすぎ</a><h1>{{H1}}</h1></div>
+ <p id="late" hidden></p>
+ <div class="hg"><div aria-live="polite">
+  <label class="pick"><select id="place" aria-label="街を選ぶ"></select><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6" fill="none" stroke="#43243f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
+  <p id="lab"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 4L37 32H3z" fill="#ffe14a" stroke="#43243f" stroke-width="4" stroke-linejoin="round"/><path d="M20 14v8M20 27v.1" stroke="#43243f" stroke-width="4" stroke-linecap="round"/></svg>乾燥注意報</p>
+  <div class="big"><span id="num" data-n="{{NUM}}">{{NUM}}</span><span id="unit">{{UNIT}}</span></div>
+  <p id="say">{{SAY}}</p>
+  <p id="sub">{{SUB}}</p>
+  <div class="rank"><b id="rk">{{RK}}</b><span id="rk2">{{RK2}}</span></div>
+  <div class="acts"><a id="share" target="_blank" rel="noopener">Xでみんなに言う</a><span id="clock">{{CLOCK}}</span></div>
+ </div><svg id="tank" viewBox="0 0 480 540" role="img" aria-label="砂漠に立つラクダ"></svg></div>
+</div></section>
+
+<section id="one"><div class="in two">
+ <div><h2 id="th">{{TH}}</h2><ol class="rows" id="top">{{TOP}}</ol><p class="note" id="about">{{ABOUT}}</p></div>
+ <div><h2>最近30日</h2><div id="cal"></div><p class="note">お日さまは、乾燥注意報が出ていた日だよ。</p></div>
+</div></section>
+
+<section id="zen"><div class="in">
+ <div class="mapbox"><div class="lead"><h2>全国の<br>いまの連続日数</h2><p id="cnt" class="pop"></p><p>タイルを押すと、その街の記録が見られるよ</p><ul id="key"></ul></div>
+ <div id="map"></div></div>
+ <h3 class="exh">ほかの街</h3><div id="ex"></div>
+</div></section>
+
+<section id="rank"><div class="in two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+ <div><h2 id="nh">いま乾き続けてる街</h2><ol class="rows" id="now"></ol><p class="note" id="nn"></p></div>
+ <div><h2>57の街の歴代トップ10</h2><ol class="rows" id="all"></ol><p class="note">同じ街が何度も入ることもあるよ。</p></div>
+</div></section>
+
+<footer><div class="in"><h2>数えかた</h2><p>「空気乾きすぎ」は、全国57の街で乾燥注意報が何日続いているかと、その歴代記録を、見やすくまとめたサイトだよ。</p><ul>
+<li>乾燥注意報が発表されてから解除されるまでを、1回の「連続」と数えるよ。発表の日も解除の日も1日に入れる。</li>
+<li>夜に解除されて次の朝また出たときは、そこで途切れて1日目からやり直し。</li>
+<li>順位は、2012年12月から出た乾燥注意報ぜんぶの中での順位。東京だけは、それより前の28日以上の長い記録も入れてる。</li>
+<li>注意報は街ごとではなく「東京地方」「神奈川県東部」のような区域ごとに出るので、その街がある区域の記録を使ってる。</li>
+<li>出る基準は区域ごとに違うから、日数が多い街ほど空気がカラカラ、とは限らないよ。</li>
+<li>3時間ごとに確認してるので、出たばかり、解除されたばかりのときは少し遅れる。</li></ul>
+<p>乾燥注意報は、火事が起きやすく広がりやすいときに出るもの。出ている間は火の元に気をつけてね。いま出ている注意報は<a href="https://www.jma.go.jp/bosai/warning/">気象庁のページ</a>で確認できるよ。</p>
+<p>出典：<a href="https://www.data.jma.go.jp/developer/xmlpull.html">気象庁防災情報XML</a>と、<a href="https://agora.ex.nii.ac.jp/cps/weather/warning/">国立情報学研究所「特別警報・警報・注意報データベース」</a>（北本朝展、<a href="https://creativecommons.org/licenses/by/4.0/legalcode.ja">CC BY 4.0</a>）を加工して作成。東京の2012年までの長い記録は、気象庁の発表を伝えた報道による。気象庁とは関係のない非公式サイトです。</p>
+{{GA_NOTE}}<nav aria-labelledby="tw"><h2 id="tw">街ごとの乾燥注意報</h2><p id="towns">{{TOWNS}}</p></nav>
+</div></footer>
+
+<script src="{{ROOT}}app.js"></script>
+{{GA_JS}}</body></html>
